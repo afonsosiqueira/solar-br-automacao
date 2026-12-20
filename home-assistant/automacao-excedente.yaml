@@ -1,16 +1,13 @@
-alias: Solar BR - excedente liga carga flexível
-description: Exemplo; ajuste entidades e limites. Comece em modo notificação.
+alias: Solar BR - notifica excedente
+description: Exemplo somente de notificação; configure o sensor antes de usar.
 trigger:
   - platform: numeric_state
     entity_id: sensor.solar_excedente_w
     above: 900
     for: "00:05:00"
-condition:
-  - condition: state
-    entity_id: input_boolean.solar_br_ativo
-    state: "on"
 action:
-  - service: switch.turn_on
-    target:
-      entity_id: switch.carga_flexivel
+  - service: persistent_notification.create
+    data:
+      title: Solar BR
+      message: O excedente solar passou de 900 W por cinco minutos.
 mode: single
