@@ -55,10 +55,7 @@ class CliTest(unittest.TestCase):
     def test_le_ultima_linha_inclusive_com_bom(self):
         with tempfile.TemporaryDirectory() as pasta:
             caminho = Path(pasta) / "leituras.csv"
-            caminho.write_text("geracao_w,consumo_w
-500,900
-3200,900
-", encoding="utf-8-sig")
+            caminho.write_text("geracao_w,consumo_w\n500,900\n3200,900\n", encoding="utf-8-sig")
             r = self.rodar(caminho)
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertEqual(json.loads(r.stdout)["geracao_w"], 3200)
@@ -66,12 +63,7 @@ class CliTest(unittest.TestCase):
     def test_falha_sem_plano_quando_csv_invalido(self):
         with tempfile.TemporaryDirectory() as pasta:
             caminho = Path(pasta) / "leituras.csv"
-            for entrada in ("geracao_w
-200
-", "geracao_w,consumo_w
-nan,0
-", "geracao_w,consumo_w
-"):
+            for entrada in ("geracao_w\n200\n", "geracao_w,consumo_w\nnan,0\n", "geracao_w,consumo_w\n"):
                 with self.subTest(entrada=entrada):
                     caminho.write_text(entrada, encoding="utf-8")
                     r = self.rodar(caminho)
