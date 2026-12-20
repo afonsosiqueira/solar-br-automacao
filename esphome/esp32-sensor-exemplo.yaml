@@ -1,0 +1,17 @@
+# Exemplo genérico ESP32 + sensor de corrente não invasivo.
+# Não ligue em quadro elétrico sem profissional habilitado.
+esphome:
+  name: solar-br-sensor
+esp32:
+  board: esp32dev
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+api:
+ota:
+  platform: esphome
+sensor:
+  - platform: adc
+    pin: GPIO34
+    name: "Solar BR sinal bruto"
+    update_interval: 10s
