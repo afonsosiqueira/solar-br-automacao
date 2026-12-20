@@ -1,0 +1,5 @@
+[
+  {"nome": "bomba_piscina", "potencia_w": 750, "prioridade": 1},
+  {"nome": "aquecedor_agua", "potencia_w": 1500, "prioridade": 2},
+  {"nome": "carregador_bicicleta", "potencia_w": 250, "prioridade": 3}
+]
